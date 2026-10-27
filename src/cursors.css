@@ -1,0 +1,23 @@
+:root {
+  --cur-arrow: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAgCAYAAAAWl4iLAAAA80lEQVR42mP8////fwYsgJGRkZGBAsDEQCPAhORCBmRH/oeCwetiarucZi5mQRfw7ngHdznUxXCXk5Ja6OfiX99+MDAwMDC41j2jyOX0c/HPb99R+HYld8lyOf3DGB1YZF0lyeX0dPF3vBqMEs4Q5XJ6poofRGnUDjuC1eUMDAxRgyNV3N7iMkhLN1jOe7TPl4GBgYFBzmkzCg0TJ1RE08zFjEjpD0UC5iKYuITFahT5FydC0dVFD0wYo4cdussF9RYRMnMZfVyM7lJYmP3//38psvj7S3EDmypYkMrRKHwKcbkQPTXQPh2ToDaKmNRAcxcDAOGeiI+kZ8lcAAAAAElFTkSuQmCC") 3 3, default;
+  --cur-hand: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAgCAYAAAABtRhCAAAAxElEQVR42t2WwQ2DMAxF8yuOnYQJOgsMwGYs0hVQJ+GeHkpAivxxGhAx8SVSLvHLt78NR8J7791OAIDLiIe7OKCRxSAx+L+klxM2Oxr9iOaPfL+Rdss53ktDSvhsRS1TNbWjofo1pHqFKkdZQs1RqBOR6mXEgbSchpnWSMlZv5av0jXDpd807bR7u32YmrH5edjEfcM89L6EwQGCIxwl1aZJUadByraWMVV64/NwGs56a7RJiNe7EqcRtrfKvFTYsroqCL8EGl/Gki66wgAAAABJRU5ErkJggg==") 9 3, pointer;
+  --cur-text: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAeCAYAAAAhDE4sAAAAVElEQVR42u1VQQoAIAhz0b+jl6+TN6UCiyA9CY4552EgSQmoIkFVtQG6CSDb0jxMEWYeqRLdfN4jALBvt5V6+DBFSZRESZREz6TIbq55+J9z7frXBjR1JzK8ErkiAAAAAElFTkSuQmCC") 9 15, text;
+  --cur-move: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAnUlEQVR42u2X0Q6AIAhFo/XfzS+nh3Iu9YrYGtbgkaHrKEeNFmUwM9fyRESaedbFKGiUlChc+X2IfF5iRFrW6cjnJ0akiPw7xMjT0tt6V+P6+wqYEW+9nsYvlk6uvCfi+JQ/6+yI+z1t7z1eiTq5XVdrPX0akdyeGO0x8lTyWJrHrqtz/5K3oemp5LF0a/lZ7fexv7n8Xf0+8W/+nQ7EUY8feHWAnQAAAABJRU5ErkJggg==") 15 15, move;
+  --cur-wait: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAgCAYAAAABtRhCAAAA7UlEQVR42s2XsRHCMAxFJY6eElZgAyoatsDD5BiGbEFDxQasACUTiAL+JXHiSNxhy6qSy53j52dJNouIUIFgZiYiWlDhWHYzOGX5gUiDx6MvIeLxav4y8GY1vWLFCTnepXAJ0vV9bxroub0OyHrusEuDj0PkRyofMfMUKb7P5F/wddjly7xLBEhjMs0dEbXelWboEjNNkf5ARnU4HNfAaadyu3zedwcrWVsXoXW3GhxyXQ4z5iHXRaiRabU0JvWvNNqpTeuHKae9lTt/SX0IOeXO2umtnd+t448Ic51L/QkL3C2Cb6XB2T93FCd8A+ahkdxds/fjAAAAAElFTkSuQmCC") 13 15, wait;
+}
+
+/* Pixel cursors (generated, 2x pixel art, max 32x32 px: Chrome drops bigger cursors near the window edge). Loaded after style.css so it overrides Tailwind cursor-* utilities. */
+html, body, .cursor-default, button:disabled, .win-btn:disabled { cursor: var(--cur-arrow); }
+a, button, [role="tab"], [role="option"], [role="menuitem"], label, summary, select,
+input[type="range"], input[type="checkbox"], input[type="radio"], .cursor-pointer, .mascot, .mascot * { cursor: var(--cur-hand); }
+button:disabled, [aria-disabled="true"] { cursor: var(--cur-arrow); }
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"], .select-text, .select-text * { cursor: var(--cur-text); }
+.titlebar, .cursor-move { cursor: var(--cur-move); }
+.titlebar button { cursor: var(--cur-hand); }
+.win.is-max .titlebar { cursor: var(--cur-arrow); }
+#boot, #boot *, #login.is-welcome, #login.is-welcome *, .is-busy, .is-busy * { cursor: var(--cur-wait) !important; }
+
+/* Click sparkle */
+.click-spark { position: fixed; z-index: 100000; width: 4px; height: 4px; pointer-events: none; animation: spark .42s steps(6) forwards; }
+@keyframes spark { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .click-spark { display: none; } }
