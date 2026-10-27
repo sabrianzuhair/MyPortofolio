@@ -9,9 +9,6 @@ const entry = (e) => `
 <div class="bg-[#f8f8f8] p-2.5 border border-[#808080] win-outset flex flex-col gap-1.5">
   <div class="flex flex-wrap items-start justify-between gap-1">
     <div class="flex items-center gap-1.5">
-      ${e.done
-        ? '<span class="font-mono text-[13px] bg-[#008000] text-white px-1 border border-black font-bold" aria-label="Completed">✓</span>'
-        : '<span class="font-mono text-[13px] bg-[#ffff00] text-black px-1 border border-black font-bold" aria-label="In progress">⌛</span>'}
       <h3 class="font-sans font-bold text-[15px] text-black">${esc(e.title)}</h3>
     </div>
     <div class="flex items-center gap-1">
@@ -19,9 +16,9 @@ const entry = (e) => `
       <span class="font-mono text-[12px] bg-white border border-[#808080] px-1.5 py-0.5 text-black font-semibold">[${esc(e.dates)}]</span>
     </div>
   </div>
-  <div class="text-[14px] font-sans text-[#000080] font-semibold pl-5">${esc(e.org)}</div>
-  <ul class="text-[14px] font-sans text-black list-disc pl-9 leading-snug space-y-1">${e.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-  <div class="flex flex-wrap items-center gap-1 pt-1 pl-5">${e.tags.map(chip).join('')}</div>
+  <div class="text-[14px] font-sans text-[#000080] font-semibold">${esc(e.org)}</div>
+  <ul class="text-[14px] font-sans text-black list-disc pl-5 leading-snug space-y-1">${e.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+  <div class="flex flex-wrap items-center gap-1 pt-1">${e.tags.map(chip).join('')}</div>
 </div>`;
 
 export default {

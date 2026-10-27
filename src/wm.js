@@ -35,6 +35,7 @@ export function open(id) {
   el.classList.remove('hidden');
   focus(id);
   (el.querySelector('[data-autofocus]') || el).focus({ preventScroll: true });
+  document.dispatchEvent(new CustomEvent('win:open', { detail: el }));
   return el;
 }
 
@@ -48,6 +49,7 @@ export function close(id) {
 }
 
 export function minimize(id) {
+  document.dispatchEvent(new CustomEvent('win:minimize', { detail: { el: $(id), tab: tabOf(id) } }));
   $(id).classList.add('hidden');
   if (activeId === id) focusNext();
 }
