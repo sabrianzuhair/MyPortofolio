@@ -4,8 +4,49 @@ import { chip, esc, statusBar } from '../wm.js';
 const tree = [
   ['computer', 'Desktop', 0], ['dns', '(C:)', 2], ['folder', 'Sabrian', 4]
 ];
+// Repos pinned on GitHub, served by worker/index.js. null until loaded, or if the
+// request fails (then every project in data.js is shown, as before).
+let pinned = null;
+const pinnedReady = fetch('/api/pinned')
+  .then((r) => (r.ok ? r.json() : null))
+  .then((list) => { if (Array.isArray(list)) pinned = list; })
+  .catch(() => {});
+
+const fromRepo = (r) => ({
+  name: r.name,
+  icon: 'code',
+  badge: 'GITHUB',
+  category: r.language || 'GitHub Repository',
+  description: r.description || 'Pinned repository on GitHub.',
+  tags: r.topics.length ? r.topics : [r.language].filter(Boolean),
+  links: [
+    ...(r.homepage ? [{ label: 'Live Site', url: r.homepage }] : []),
+    { label: 'GitHub', url: r.url }
+  ],
+  gh: r
+});
+
+const withRepo = (p, r) => ({
+  ...p,
+  links: p.links.some((l) => l.url === r.url) ? p.links : [...p.links, { label: 'GitHub', url: r.url }],
+  gh: r
+});
+
+const projectList = () => {
+  if (!pinned) return data.projects;
+  const byName = new Map(pinned.map((r) => [r.name, r]));
+  const known = new Set(data.projects.map((p) => p.repo).filter(Boolean));
+  const fresh = pinned.filter((r) => !known.has(r.name)).map(fromRepo);
+  const manual = data.projects
+    .filter((p) => !p.repo || byName.has(p.repo))
+    .map((p) => (p.repo ? withRepo(p, byName.get(p.repo)) : p));
+  return [...fresh, ...manual];
+};
+
+const updated = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
 const FOLDERS = {
-  projects: { label: 'Projects', path: 'C:\\Sabrian\\Projects', count: () => data.projects.length },
+  projects: { label: 'Projects', path: 'C:\\Sabrian\\Projects', count: () => projectList().length },
   cats: { label: 'Pictures_of_My_Cat', path: 'C:\\Sabrian\\Pictures_of_My_Cat', count: () => data.cats.length }
 };
 const linkBtn = 'px-2.5 py-1 bg-[#c0c0c0] win-btn font-sans text-[13px] font-bold text-[#000080]';
@@ -22,6 +63,7 @@ const card = (p) => `
     <span class="text-[11px] font-mono bg-[#000080] text-white px-1.5 py-0.5 font-bold shrink-0">${esc(p.badge)}</span>
   </div>
   ${p.category ? `<div class="font-mono text-[12px] text-[#595959] -mt-1">${esc(p.category)}</div>` : ''}
+  ${p.gh ? `<div class="font-mono text-[12px] text-[#595959] -mt-1">📌 Pinned on GitHub · updated ${esc(updated(p.gh.pushedAt))}${p.gh.stars ? ` · ★ ${p.gh.stars}` : ''}</div>` : ''}
   <p class="font-sans text-[14px] text-[#000000] leading-snug">${esc(p.description)}</p>
   <div class="flex flex-wrap items-center gap-1.5 pt-1">${p.tags.map(chip).join('')}</div>
   ${p.links?.length ? `<div class="flex items-center gap-2 pt-1 border-t border-[#dfdfdf] mt-1">
@@ -29,7 +71,7 @@ const card = (p) => `
   </div>` : ''}
 </article>`;
 
-const projectsView = () => `<div class="flex flex-col gap-3">${data.projects.map(card).join('')}</div>`;
+const projectsView = () => `<div class="flex flex-col gap-3">${projectList().map(card).join('')}</div>`;
 
 const galleryView = () => `
 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -140,5 +182,7 @@ ${statusBar({ cls: 'flex-1', html: '<span data-objects></span>' }, { cls: 'w-40 
     });
 
     setFolder(folder);
+    // Re-render once the pinned list arrives, unless the user moved to another folder.
+    pinnedReady.then(() => { if (pinned && folder === 'projects') setFolder('projects'); });
   }
 };

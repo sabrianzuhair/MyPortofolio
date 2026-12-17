@@ -32,10 +32,14 @@ export default {
   formspreeId: 'mqpppyly', // https://formspree.io/f/mqpppyly
 
   // category = small label under the title. links: [] hides the link row.
+  // repo = name of a GitHub repo. A project with repo is shown only while that repo is
+  // pinned on GitHub (it gets live info from /api/pinned). Pinned repos with no entry
+  // here get a card built from GitHub data. Projects without repo always show.
   projects: [
     // ── A. Web Development ──
     {
       name: 'Daily_Journal_Habit_Tracker',
+      repo: 'JournalStreak',
       image: '/projects/daily-journal.webp',
       icon: 'edit_note',
       badge: 'LIVE',
@@ -78,6 +82,7 @@ export default {
     },
     {
       name: 'Earthquake_Alert_Prediction',
+      repo: 'Dashboard-on-earthquake-analysis',
       image: '/projects/earthquake.webp',
       icon: 'earthquake',
       badge: 'DATA MINING',
@@ -88,6 +93,7 @@ export default {
     },
     {
       name: 'AirVisionAI',
+      repo: 'Air-Quality-Prediction-Using-Machine-Learning',
       image: '/projects/airvision.webp',
       icon: 'air',
       badge: 'ML WEB APP',

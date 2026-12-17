@@ -1,2 +1,17 @@
 node_modules
 dist
+
+# Cloudflare Wrangler local state and local secrets
+.wrangler
+.dev.vars*
+
+# Environment files and keys
+.env
+.env.*
+*.pem
+*.key
+
+# Logs and OS clutter
+*.log
+.DS_Store
+Thumbs.db
