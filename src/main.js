@@ -13,6 +13,7 @@ import system, { showMessage } from './windows/system.js';
 import messenger, { openContact } from './windows/contact.js';
 import minesweeper from './windows/minesweeper.js';
 import display from './windows/display.js';
+import services from './windows/services.js';
 import './wallpaper.js';
 import './theme.js';
 import './mascot.js';
@@ -22,7 +23,7 @@ import './login.js';
 import { layoutIcons } from './desk-icons.js';
 import { launchFrom } from './open-fx.js';
 
-register(welcome, projects, experience, skills, about, resume, nowplaying, system, minesweeper, display, ...messenger);
+register(welcome, projects, experience, skills, about, resume, nowplaying, system, minesweeper, display, services, ...messenger);
 
 // Desktop icons (pixel SVGs copied from the screens). start: label used in the Start menu, if listed there.
 const svg = (cls, body) => `<svg aria-hidden="true" class="${cls}" fill="none" viewBox="0 0 32 32">${body}</svg>`;
@@ -33,6 +34,8 @@ const apps = [
     icon: svg('w-8 h-8', '<rect fill="#FFFFFF" height="28" stroke="#000000" stroke-width="1.5" width="22" x="5" y="2"></rect><rect fill="#000080" height="2" width="14" x="8" y="7"></rect><rect fill="#000000" height="1.5" width="16" x="8" y="11"></rect><rect fill="#000000" height="1.5" width="16" x="8" y="14"></rect><rect fill="#000000" height="1.5" width="12" x="8" y="17"></rect><rect fill="#000000" height="1.5" width="14" x="8" y="20"></rect><path d="M21 24L27 24L21 30V24Z" fill="#C0C0C0" stroke="#000000" stroke-width="0.8"></path>') },
   { label: 'Projects', start: 'folder_special', run: () => open('projects'),
     icon: svg('w-9 h-9', '<path d="M2 6H12L15 9H30V25H2V6Z" fill="#E0A938" stroke="#000000" stroke-width="1.5"></path><path d="M2 10H30V26H2V10Z" fill="#F8C858" stroke="#000000" stroke-width="1.5"></path><rect fill="#FFFFFF" height="11" stroke="#808080" stroke-width="1" width="20" x="6" y="12"></rect><line stroke="#000080" stroke-width="1.5" x1="8" x2="22" y1="15" y2="15"></line><line stroke="#000000" stroke-width="1.2" x1="8" x2="18" y1="18" y2="18"></line>') },
+  { label: 'Services.exe', start: 'handshake', run: () => open('services'),
+    icon: svg('w-9 h-9', '<rect fill="#C0C0C0" height="18" stroke="#000000" stroke-width="1.5" width="26" x="3" y="10"></rect><path d="M11 10V6H21V10" stroke="#000000" stroke-width="1.5"></path><rect fill="#000080" height="4" width="26" x="3" y="10"></rect><rect fill="#FFFF00" height="5" stroke="#000000" stroke-width="1" width="6" x="13" y="15"></rect><text fill="#008000" font-family="monospace" font-size="7" font-weight="bold" x="8" y="26">Rp</text><rect fill="#000000" height="1.5" width="8" x="17" y="23"></rect>') },
   { label: 'Experience.exe', start: 'business_center', run: () => open('experience'),
     icon: svg('w-9 h-9', '<rect fill="#C0C0C0" height="24" stroke="#000000" stroke-width="1.5" width="26" x="3" y="4"></rect><rect fill="#000080" height="6" width="26" x="3" y="4"></rect><circle cx="16" cy="18" fill="#008080" r="5" stroke="#000000" stroke-width="1.5"></circle><rect fill="#000000" height="3" width="3" x="14.5" y="10"></rect><rect fill="#000000" height="3" width="3" x="14.5" y="23"></rect><rect fill="#000000" height="3" width="3" x="9" y="16.5"></rect><rect fill="#000000" height="3" width="3" x="20" y="16.5"></rect>') },
   { label: 'Skills.dll', start: 'settings_suggest', run: () => open('skills'),

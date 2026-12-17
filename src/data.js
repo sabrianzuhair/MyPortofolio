@@ -4,17 +4,17 @@
 export default {
   profile: {
     name: 'Sabrian Zuhair',
-    title: 'Aspiring Data Analyst',
-    role: 'Aspiring Data Analyst — dashboards, data mining & machine learning',
+    title: 'Web Developer & Data Analyst',
+    role: 'Web developer & data analyst: websites, web apps and dashboards that turn data into decisions',
     // Roles I'm aiming for, in order of priority.
-    targetRoles: ['Data Analyst', 'Front-End Developer', 'UI/UX Designer', 'Business Analyst', 'Data Engineer', 'Database Administrator'],
+    targetRoles: ['Web / Front-End Developer', 'Full-Stack Developer', 'Data Analyst', 'UI/UX Designer', 'Business Analyst', 'Data Engineer'],
     location: 'Jakarta, ID',
     avatar: '/avatar.jpg',
     badge: 'ID: 2602-BINUS',
-    status: 'Open to Internships',
-    statusMessage: 'Turning data into decisions, ask me anything!',
-    toolkit: 'SQL/MySQL, Python (pandas, scikit-learn, XGBoost), R, Tableau, Power BI, Pentaho PDI, Spark/PySpark.',
-    marquee: '★ Welcome to Sabrian\'s Homepage ★ Aspiring Data Analyst ★ BINUS University ★ Available for 2026/2027 Internships ★',
+    status: 'Open to Internships & Freelance',
+    statusMessage: 'Need a website, a web app or a dashboard? Let\'s talk!',
+    toolkit: 'HTML/CSS/JavaScript, Tailwind CSS, Laravel, Supabase · SQL/MySQL, Python (pandas, scikit-learn), Power BI, Tableau.',
+    marquee: '★ Welcome to Sabrian\'s Homepage ★ Websites · Web Apps · Data Dashboards ★ Now taking freelance projects ★ BINUS University ★ Open to 2026/2027 Internships ★',
     education: {
       school: 'BINUS University',
       degree: 'Bachelor of Computer Science — Concentration in Database Technology',
@@ -33,7 +33,39 @@ export default {
 
   // category = small label under the title. links: [] hides the link row.
   projects: [
-    // ── A. Data Analytics, Data Mining & Machine Learning ──
+    // ── A. Web Development ──
+    {
+      name: 'Daily_Journal_Habit_Tracker',
+      image: '/projects/daily-journal.webp',
+      icon: 'edit_note',
+      badge: 'LIVE',
+      category: 'Web Development',
+      description: 'Web app that combines daily journaling with habit tracking: journal entries, entry history, a calendar view, and habit streaks. Deployed on Vercel.',
+      tags: ['Laravel', 'Supabase', 'Web'],
+      links: [{ label: 'Live Site', url: 'https://journalstreak.vercel.app/' }]
+    },
+    {
+      name: 'Kalos_Website',
+      image: '/projects/kalos.webp',
+      icon: 'storefront',
+      badge: 'ECOMMERCE',
+      category: 'Web Development',
+      description: 'Catalog-style fashion brand website connected to Tokopedia marketplace synchronization.',
+      tags: ['Web', 'UI Design', 'Tokopedia API'],
+      links: [{ label: 'Live Site', url: 'https://kalos-khaki.vercel.app/' }]
+    },
+    {
+      name: 'SpoonBite_Interactive_Site',
+      image: '/projects/spoonbite.webp',
+      icon: 'view_in_ar',
+      badge: '3D WEB',
+      category: 'Web Development',
+      description: 'Interactive 3D product presentation website for SpoonBite, the edible spoon brand from my Venture Creation project, featuring an interactive spoon and packaging model.',
+      tags: ['Web', '3D', 'Interactive'],
+      links: [{ label: 'Live Site', url: 'https://spoonbite-3d.vercel.app/' }]
+    },
+
+    // ── B. Data Analytics, Data Mining & Machine Learning ──
     {
       name: 'Mining_Truck_CycleTime',
       image: '/projects/mining-truck.webp',
@@ -74,7 +106,7 @@ export default {
       links: [{ label: 'GitHub', url: 'https://github.com/sabrianzuhair/Data-Mining-On-Transactional-Data' }]
     },
 
-    // ── B. Data Engineering, ETL & Business Intelligence ──
+    // ── C. Data Engineering, ETL & Business Intelligence ──
     {
       name: 'TransJakarta_Pipeline',
       image: '/projects/transjakarta.webp',
@@ -97,38 +129,6 @@ export default {
         { label: 'Slides', url: 'https://drive.google.com/file/d/1Ra00Ils7Z5r29qAxynv4_4VE0KqYtChg/view?usp=drive_link' },
         { label: 'Colab', url: 'https://colab.research.google.com/drive/1Lzz8vPHU5w9GQ43536sak8osTFISCB0L?usp=sharing' }
       ]
-    },
-
-    // ── C. Web Development ──
-    {
-      name: 'Daily_Journal_Habit_Tracker',
-      image: '/projects/daily-journal.webp',
-      icon: 'edit_note',
-      badge: 'LIVE',
-      category: 'Web Development',
-      description: 'Web app that combines daily journaling with habit tracking: journal entries, entry history, a calendar view, and habit streaks. Deployed on Vercel.',
-      tags: ['Laravel', 'Supabase', 'Web'],
-      links: [{ label: 'Live Site', url: 'https://journalstreak.vercel.app/' }]
-    },
-    {
-      name: 'Kalos_Website',
-      image: '/projects/kalos.webp',
-      icon: 'storefront',
-      badge: 'ECOMMERCE',
-      category: 'Web Development',
-      description: 'Catalog-style fashion brand website connected to Tokopedia marketplace synchronization.',
-      tags: ['Web', 'UI Design', 'Tokopedia API'],
-      links: [{ label: 'Live Site', url: 'https://kalos-khaki.vercel.app/' }]
-    },
-    {
-      name: 'SpoonBite_Interactive_Site',
-      image: '/projects/spoonbite.webp',
-      icon: 'view_in_ar',
-      badge: '3D WEB',
-      category: 'Web Development',
-      description: 'Interactive 3D product presentation website for SpoonBite, the edible spoon brand from my Venture Creation project, featuring an interactive spoon and packaging model.',
-      tags: ['Web', '3D', 'Interactive'],
-      links: [{ label: 'Live Site', url: 'https://spoonbite-3d.vercel.app/' }]
     },
 
     // ── D. GIS, Database & Programming ──
@@ -230,6 +230,17 @@ export default {
     // level = self-rated skill from 1 to 10 (shown as an animated 10-block bar). Leave it out to hide the bar.
     tabs: [
       {
+        name: 'Web Programming',
+        items: [
+          { name: 'HTML & CSS', icon: 'html', tags: ['Markup', 'Layout'], level: 8 },
+          { name: 'JavaScript', icon: 'javascript', tags: ['ES6', 'DOM'], level: 7 },
+          { name: 'Tailwind CSS', icon: 'palette', tags: ['Styling', 'Responsive'], level: 7 },
+          { name: 'Laravel / PHP', icon: 'code', tags: ['Backend', 'MVC'], level: 6 },
+          { name: 'Supabase', icon: 'cloud', tags: ['BaaS', 'Postgres'], level: 6 },
+          { name: 'Vite', icon: 'bolt', tags: ['Build Tool'], level: 6 }
+        ]
+      },
+      {
         name: 'Data Analytics & ML',
         items: [
           { name: 'Python', icon: 'terminal', tags: ['Scripting'], level: 8 },
@@ -249,17 +260,6 @@ export default {
           { name: 'Star Schema / Modeling', icon: 'schema', tags: ['DWH', 'Data Model'], level: 8 },
           { name: 'Power BI + DAX', icon: 'monitoring', tags: ['DAX', 'BI'], level: 7 },
           { name: 'ERD / Normalization', icon: 'account_tree', tags: ['ERD', '3NF'], level: 8 }
-        ]
-      },
-      {
-        name: 'Web Programming',
-        items: [
-          { name: 'HTML & CSS', icon: 'html', tags: ['Markup', 'Layout'], level: 8 },
-          { name: 'JavaScript', icon: 'javascript', tags: ['ES6', 'DOM'], level: 7 },
-          { name: 'Tailwind CSS', icon: 'palette', tags: ['Styling', 'Responsive'], level: 7 },
-          { name: 'Laravel / PHP', icon: 'code', tags: ['Backend', 'MVC'], level: 6 },
-          { name: 'Supabase', icon: 'cloud', tags: ['BaaS', 'Postgres'], level: 6 },
-          { name: 'Vite', icon: 'bolt', tags: ['Build Tool'], level: 6 }
         ]
       },
       {
@@ -287,43 +287,86 @@ export default {
   },
 
   about: {
-    note: 'Open to 2026/2027 internships & collaborations!',
+    note: 'Open to 2026/2027 internships & freelance projects!',
     text: `========================================================
  ABOUT SABRIAN ZUHAIR
 ========================================================
-> Role: Aspiring Data Analyst
+> Role: Web Developer & Data Analyst
 > Education: BINUS University (Computer Science /
   Database Technology)
 > Location: Jakarta, Indonesia
 
 > SUMMARY:
-  I turn raw data into clear answers: cleaning and
-  modelling datasets, finding patterns with SQL, Python
-  and R, and presenting them in dashboards people can
-  act on. I also build the pipelines and front-ends
-  around the data, from star schemas to web apps.
+  I build websites and web apps, and I make sense of
+  the data behind them. Most web services stop at how
+  a site looks; I also add what it can tell you:
+  sales dashboards, order recaps and Google Sheets or
+  database integrations, from star schemas to
+  front-ends people actually use.
+
+> WHAT I DO:
+  - Landing pages, company profiles & portfolios
+  - Online stores & custom web apps (booking,
+    inventory, admin panels)
+  - Data dashboards & automated reports
+  - UI/UX design in Figma
 
 > OPEN TO ROLES:
-  1. Data Analyst
-  2. Front-End Developer
-  3. UI/UX Designer
-  4. Business Analyst
-  5. Data Engineer
-  6. Database Administrator
+  1. Web / Front-End Developer
+  2. Full-Stack Developer
+  3. Data Analyst
+  4. UI/UX Designer
+  5. Business Analyst
+  6. Data Engineer
+
+> FREELANCE:
+  Taking projects for small businesses, local brands
+  and students. Open Services.exe for packages.
 
 > CURRENTLY:
-  - Earthquake alert dashboard in Tableau (XGBoost)
-  - Mining truck ML paper submitted to ICIMICIS
   - Building web apps with Laravel & Supabase
-
-> CORE INTERESTS:
-  Data visualization, business insight, predictive
-  modelling, dashboard & UI design, data warehousing.
+  - Mining truck ML paper submitted to ICIMICIS
+  - Earthquake alert dashboard in Tableau (XGBoost)
 
 > FUN FACT:
-  Can calibrate a SQL query faster than Windows 95 boots!
+  Can ship a landing page faster than Windows 95 boots!
 --------------------------------------------------------
-[STATUS]: Available for 2026/2027 internships.`
+[STATUS]: Available for internships & freelance work.`
+  },
+
+  // Services.exe: freelance web & data services.
+  services: {
+    intro: 'Most website services stop at the design. I build the website and the data behind it: sales dashboards, order recaps and Google Sheets integration, priced for small businesses.',
+    lines: [
+      { name: 'Websites', icon: 'web', desc: 'Landing pages, company profiles, personal portfolios and product brand sites.', billing: 'Per project' },
+      { name: 'Online Stores', icon: 'storefront', desc: 'Product catalog, checkout, payment gateway and shipping-cost integration.', billing: 'Per project' },
+      { name: 'Custom Web Apps', icon: 'apps', desc: 'Booking systems, inventory, simple point-of-sale and admin panels.', billing: 'Per project' },
+      { name: 'Data & Dashboards', icon: 'monitoring', desc: 'Sales dashboards, automated reports, Google Sheets and database integration.', billing: 'Per project or monthly' },
+      { name: 'Maintenance & Hosting', icon: 'build', desc: 'Content updates, backups, monitoring and domain renewals.', billing: 'Monthly retainer' },
+      { name: 'UI/UX Design', icon: 'design_services', desc: 'Figma design only, no coding.', billing: 'Per project' }
+    ],
+    packages: [
+      { name: 'Starter', includes: 'One-page landing page, responsive, contact form / WhatsApp button, basic SEO', price: 'IDR 1.5–3M', duration: '5–7 days' },
+      { name: 'Business', includes: '5–7 page company profile, simple CMS, Google Maps, basic SEO', price: 'IDR 3–6M', duration: '2–3 weeks' },
+      { name: 'Online Store', includes: 'Catalog, cart, payment gateway, order admin', price: 'IDR 7–15M', duration: '4–6 weeks' },
+      { name: 'Custom', includes: 'Web app or system built to your needs, data dashboard', price: 'From IDR 15M', duration: 'Based on scope' },
+      { name: 'Maintenance', includes: 'Content updates, backups, monitoring, technical help', price: 'IDR 300K–1M / month', duration: 'Monthly' }
+    ],
+    terms: [
+      '50% down payment to start, 50% before the site moves to your domain.',
+      '2 design revision rounds and 1 round after coding. Extra rounds are billed.',
+      'Domain and hosting are registered in your name, billed at the provider\'s price.',
+      'Prices are estimates; the final quote follows a consultation on scope.'
+    ],
+    steps: [
+      { name: 'Consultation', desc: 'Your goals, audience, sites you like, and budget.' },
+      { name: 'Proposal & Contract', desc: 'Scope, features, timeline, price and revisions. Sign, then 50% down payment.' },
+      { name: 'Design', desc: 'Wireframe, then a Figma mockup for your approval.' },
+      { name: 'Development', desc: 'Built on a staging link with weekly progress updates.' },
+      { name: 'Testing', desc: 'Mobile, speed, forms, links and basic SEO checks.' },
+      { name: 'Launch', desc: 'Final payment, move to your domain, hand over access.' },
+      { name: 'Handover & Care', desc: 'A short video/PDF guide, plus an optional monthly maintenance plan.' }
+    ]
   },
 
   // Now_Playing.exe track is set in src/audio.js

@@ -37,6 +37,9 @@ export default {
         <button type="button" data-open="projects" class="${bigBtn}">
           <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#000080]">folder_open</span><span>View Projects</span>
         </button>
+        <button type="button" data-open="services" class="${bigBtn}">
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#800080]">handshake</span><span>Hire Me</span>
+        </button>
         <button type="button" data-open="resume" class="${bigBtn}">
           <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#008000]">download</span><span>Download CV</span>
         </button>

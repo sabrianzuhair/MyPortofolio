@@ -4,7 +4,7 @@ import { unlockAudio } from './notify.js';
 
 // XP-style "Welcome" log-on screen shown after the boot screen (same once-per-session rule).
 const { profile } = data;
-const SUBTITLE = 'Database Technology Student';
+const SUBTITLE = profile.title;
 
 const logo = `<svg class="login-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
   <defs>
